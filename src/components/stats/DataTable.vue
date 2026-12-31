@@ -213,6 +213,7 @@
       must-sort
       sort-by="percentage"
       :sort-desc="true"
+      :custom-sort="sortRows"
       :locale="$vuetify.lang.current"
       :hide-default-footer="items.length <= 10"
 
@@ -465,6 +466,7 @@ import get from '@/utils/getters'
 import strings from '@/utils/strings'
 import timeFormatter from '@/utils/timeFormatter'
 import validator from '@/utils/validator'
+import {sortItems} from 'vuetify/lib/util/helpers'
 import {mapGetters, mapState} from 'vuex'
 // import DataTableFluctuationVisualizer from '@/components/stats/DataTableFluctuationVisualizer'
 // import DataTableFluctuationCustomize from "@/components/stats/DataTableFluctuationCustomize";
@@ -676,6 +678,18 @@ export default {
     document.removeEventListener('copy', this.manipulateCopy)
   },
   methods: {
+    sortRows(items, sortBy, ...options) {
+      if (sortBy[0] !== 'apPPR') return sortItems(items, sortBy, ...options)
+
+      // Keep rows displayed as a dash below the estimates in either direction.
+      const available = []
+      const missing = []
+      for (const row of items) {
+        if (validator.isNull(row.apPPR)) missing.push(row)
+        else available.push(row)
+      }
+      return sortItems(available, sortBy, ...options).concat(missing)
+    },
     manipulateCopy(event) {
       const extra = this.$t('meta.copyWarning', {site: document.location.href})
       event.clipboardData.setData('text', document.getSelection() + extra)
