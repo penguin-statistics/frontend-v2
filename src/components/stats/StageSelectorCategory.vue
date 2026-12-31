@@ -17,8 +17,7 @@
         v-haptic
         right
         show-arrows
-        class="mt-0 mt-md-n12"
-        style="margin-left: 12rem; width: calc(100% - 12rem);"
+        class="stage-selector-tabs mt-0 mt-md-n12"
       >
         <v-tab
           v-for="[key, data] in tabs.entries"
@@ -188,6 +187,14 @@ export default {
 </script>
 
 <style scoped>
+/* Reserve room for the heading only when the tabs share its row. */
+@media (min-width: 960px) {
+  .stage-selector-tabs {
+    margin-left: 12rem;
+    width: calc(100% - 12rem);
+  }
+}
+
 .shrinked {
   /* text-transform: none !important; */
   letter-spacing: -0.35px !important;
