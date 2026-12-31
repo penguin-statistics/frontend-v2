@@ -128,11 +128,11 @@ export default {
       return this.formattedDate
     },
     selectPeriod (period) {
-      const utcDate = new Date(period).toISOString().substr(0, 10)
+      const localDate = timeFormatter.dayjs(period).format('YYYY-MM-DD')
       if (this.date.length < 2) {
-        this.date = [...this.date, utcDate]
+        this.date = [...this.date, localDate]
       } else {
-        this.date = [utcDate]
+        this.date = [localDate]
       }
     }
   }

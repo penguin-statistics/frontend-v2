@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import store from '@/store'
 import supports from '@/models/supports'
 
@@ -52,8 +53,9 @@ export default {
       let start
       let end
 
-      if (query.timeRange && query.timeRange[0]) start = new Date(query.timeRange[0]).getTime()
-      if (query.timeRange && query.timeRange[1]) end = new Date(query.timeRange[1]).getTime()
+      // The picker returns local calendar dates. Date parses YYYY-MM-DD as UTC.
+      if (query.timeRange && query.timeRange[0]) start = dayjs(query.timeRange[0]).valueOf()
+      if (query.timeRange && query.timeRange[1]) end = dayjs(query.timeRange[1]).valueOf()
 
       const marshalledQuery = {
         stageId: query.stage,
